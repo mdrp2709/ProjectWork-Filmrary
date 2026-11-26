@@ -4,7 +4,9 @@ import WatchlistButton from './watchlist-button'
 
 export default async function FilmDetail({ params }) {
 
+    // In Next 15+ params è una Promise: va risolta con await
     const {id} = await params;
+    // Chiede a TMDB i dettagli completi del film
     const response = await fetch("https://api.themoviedb.org/3/movie/" + id, {
         headers: { Authorization: "Bearer " + process.env.TMDB_API_KEY },
     });

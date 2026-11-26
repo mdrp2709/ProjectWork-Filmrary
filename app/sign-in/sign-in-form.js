@@ -13,6 +13,7 @@ export default function SignInForm() {
         <form 
         className="panel sign-in-panel" 
         onSubmit={async (e) => {
+            // All'invio: controlla prima lo username, poi la password
             e.preventDefault()
             const { username, password } = e.target
             const usernameStatus = await checkUsername(username.value)
@@ -28,8 +29,10 @@ export default function SignInForm() {
                     showAlert('Problem with database, please try again later','warn')
                 }else{
                     showAlert('Sign in success', 'success')
+                    // Salva l'utente loggato (localStorage + stato)
                     setLoggedUser({ name: username.value})
                     
+                    // Vai alla home dopo il login
                     router.push("/");
                 }
             }

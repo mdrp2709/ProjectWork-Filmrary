@@ -9,8 +9,8 @@ export default function RatingForm({ tmdbId, adult, poster, original_lang, runti
     const { user } = useAuth()
     const [rating, setRating] = useState(0)
     const [review, setReview] = useState('')
-    const hasVoted = useRef(false)
-    const isTyping = useRef(false)
+    const hasVoted = useRef(false) // true se l'utente ha appena votato
+    const isTyping = useRef(false) // true mentre l'utente sta digitando
 
         // Al caricamento: recupera il voto e la recensione già salvati per questo utente/film
     useEffect(() => {
@@ -36,6 +36,7 @@ export default function RatingForm({ tmdbId, adult, poster, original_lang, runti
 
 
 
+    // Clic su un ticket: salva (o aggiorna) il voto nel database
     async function handleChange(vote) {
         hasVoted.current = true
         setRating(vote)
@@ -91,11 +92,13 @@ export default function RatingForm({ tmdbId, adult, poster, original_lang, runti
         }
     }
 
+    // A ogni tasto: aggiorna lo stato della recensione
     function handleReviewChange(e) {
         isTyping.current = true
         setReview(e.target.value)
     }
 
+    // All'uscita dal campo: salva la recensione nel database
     async function handleReviewBlur() {
         const idUser = await getIdUser(user.name)
         const idFilm = await getIdFilm(tmdbId)

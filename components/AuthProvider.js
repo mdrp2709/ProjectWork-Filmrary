@@ -28,6 +28,7 @@ export function AuthProvider({ children }) {
     setUser(u);
   }
 
+  // Logout: svuota il browser e azzera l'utente
   function logout() {
     localStorage.removeItem(STORAGE_KEY);
     setUser(null);
@@ -40,6 +41,7 @@ export function AuthProvider({ children }) {
   );
 }
 
+// Hook per leggere l'utente corrente in qualsiasi componente
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth va usato dentro AuthProvider");

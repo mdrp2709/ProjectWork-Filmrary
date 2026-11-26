@@ -4,6 +4,7 @@ import pool from '@/lib/db'
 
 /* ----------------------------------GET-------------------------------*/
 
+// Voto dell'utente per il film (0 se non ha votato)
 export async function getRating(idUser, idFilm) {
     try {
         const [rows] = await pool.query(
@@ -16,6 +17,7 @@ export async function getRating(idUser, idFilm) {
     }
 }
 
+// Recensione salvata dell'utente ('' se assente)
 export async function getReview(idUser, idFilm) {
     try {
         const [rows] = await pool.query(
@@ -28,6 +30,7 @@ export async function getReview(idUser, idFilm) {
     }
 }
 
+// id interno del film partendo dall'id TMDB
 export async function getIdFilm(tmdbId) {
     try {
         const [rows] = await pool.query(
@@ -41,6 +44,7 @@ export async function getIdFilm(tmdbId) {
     }
 }
 
+// id interno dell'utente partendo dallo username
 export async function getIdUser(username) {
     try {
         const [rows] = await pool.query(
@@ -56,6 +60,7 @@ export async function getIdUser(username) {
 
 /* ----------------------------------CHECK-------------------------------*/
 
+// True se il film è già presente nella tabella film
 export async function filmAlreadyInsert(tmdbId){
         try {
             const idFilm = await getIdFilm(tmdbId)
@@ -66,6 +71,7 @@ export async function filmAlreadyInsert(tmdbId){
         }
 }
 
+// True se esiste già un voto di quell'utente per quel film
 export async function ratingAlreadyInsert(idUser, idFilm) {
     try {
         const [rows] = await pool.query(
@@ -78,6 +84,7 @@ export async function ratingAlreadyInsert(idUser, idFilm) {
     }
 }
 
+// True se il film è già nella watchlist dell'utente
 export async function AlreadyInWatchlist(idUser, idFilm) {
     try {
         const [rows] = await pool.query(
@@ -93,6 +100,7 @@ export async function AlreadyInWatchlist(idUser, idFilm) {
 
 /* ----------------------------------INSERT-------------------------------*/
 
+// Salva i dati TMDB del film nella tabella film
 export async function saveFilm(tmdbId, adult, poster, original_lang, runtime, release_date, stato, title, tagline, overview){
     try {
         await pool.query(
@@ -106,6 +114,7 @@ export async function saveFilm(tmdbId, adult, poster, original_lang, runtime, re
     }
 }
 
+// Inserisce il primo voto (nella tabella watched)
 export async function saveRating(idUser, idFilm, rating) {
     try {
         await pool.query(
@@ -119,6 +128,7 @@ export async function saveRating(idUser, idFilm, rating) {
     }
 }
 
+// Aggiunge alla watchlist (INSERT IGNORE evita duplicati)
 export async function addToWatchlist ( idUser, idFilm ) 
 { 
     try { 
@@ -135,6 +145,7 @@ export async function addToWatchlist ( idUser, idFilm )
 
 /* ----------------------------------UPDATE-------------------------------*/
 
+// Aggiorna la recensione esistente
 export async function updateReview(idUser, idFilm, review) {
     try {
         await pool.query(
@@ -148,6 +159,7 @@ export async function updateReview(idUser, idFilm, review) {
     }
 }
 
+// Aggiorna il voto esistente
 export async function updateVote(idUser, idFilm, rating) {
     try {
         await pool.query(
@@ -163,6 +175,7 @@ export async function updateVote(idUser, idFilm, rating) {
 
 /* ----------------------------------DELETE-------------------------------*/
 
+// Rimuove il film dalla watchlist
 export async function removeFromWatchlist ( idUser, idFilm ) 
 { 
     try { 

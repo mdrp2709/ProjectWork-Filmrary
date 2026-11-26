@@ -27,6 +27,7 @@ export default function WatchlistButton({ tmdbId, adult, poster, original_lang, 
         }
     }, [user, tmdbId])
 
+    // Toggle: rimuove se è già in lista, altrimenti aggiunge
     async function handleClick() {
         const idUser = await getIdUser(user.name)
         let idFilm = await getIdFilm(tmdbId)

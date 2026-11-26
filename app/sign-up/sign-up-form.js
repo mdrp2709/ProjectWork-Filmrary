@@ -3,6 +3,7 @@ import { checkUsername, insertUser } from './actions'
 import { showAlert } from '@/lib/alert'
 
 export default function SignUpForm() {
+    // Regole password: ogni voce ha un test e un messaggio di errore
     const passwordRules = [
     {test:(p) => p.length >= 8 , message:'Password must be at least 8 characters' },
     {test:(p) => p.length <= 20 , message:'Password must be at most 20 characters' },
@@ -28,6 +29,7 @@ export default function SignUpForm() {
                         showAlert('Passwords do not match','warn')
                     }else{
                         const password = e.target.password.value;
+                        // Si ferma alla prima regola non superata
                         const failedRule = passwordRules.find((rule) => !rule.test(password)); 
                         if (failedRule) {
                             showAlert(failedRule.message , 'warn' )
@@ -37,11 +39,13 @@ export default function SignUpForm() {
                                 username: e.target.username.value,
                                 password: e.target.password.value
                             }
+                            // Salva il nuovo utente nel database
                             const insertStatus = await insertUser(user)
                             if (insertStatus === 'error') {
                                 showAlert('Problem with database, please try again later','warn')
                             }else{
                                 showAlert('Username and password available','success')
+                                // Reindirizza alla pagina di login
                                 window.location.href = '/sign-in'
                             }
                         }

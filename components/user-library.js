@@ -13,6 +13,7 @@ export default function UserLibrary() {
     useEffect(() => {
         if (!user) return
 
+        // Flag di cleanup: evita setState se il componente viene smontato
         let active = true;
         (async () => {
             const list = await getUserWatchlist(user.name)

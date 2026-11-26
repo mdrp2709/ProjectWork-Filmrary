@@ -12,6 +12,7 @@ export async function checkUsername(username) {
     }
 }
 
+// Inserisce un nuovo utente nel database
 export async function insertUser(user) {
     try {
         await pool.query('INSERT INTO users (username, password) VALUES (?, ?)', [user.username, user.password])

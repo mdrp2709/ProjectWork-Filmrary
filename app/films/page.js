@@ -1,13 +1,15 @@
 /*----------------------Da Controllare-----------------*/
 
-'use cache'
+'use cache' // pagina messa in cache
 
 import Link from 'next/link'
 
+// URL base e header (token) per TMDB
 const API = 'https://api.themoviedb.org/3'
 const HEADERS = { Authorization: 'Bearer ' + process.env.TMDB_API_KEY }
 
 export default async function FilmsPage() {
+    // Prende la lista dei generi
     const genresRes = await fetch(`${API}/genre/movie/list?language=en-US`, { headers: HEADERS })
     const { genres } = await genresRes.json()
 

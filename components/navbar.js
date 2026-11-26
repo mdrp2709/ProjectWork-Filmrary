@@ -5,6 +5,7 @@ import { useAuth } from "@/components/AuthProvider";
 
 export default function Navbar() {
     const { user, loading,logout } = useAuth();
+    // Aspetta di sapere se c'è un utente loggato
     if (loading) return null;
 
     return(
@@ -13,12 +14,14 @@ export default function Navbar() {
             <div className="container-menu">
                 <a href="/">HOME</a>
                 <a href="/films">FILMS</a>
+                {/* Link visibili solo se NON loggato */}
                 {!user && (
                     <>
                         <a href="/sign-in">SIGN IN</a>
                         <a href="/sign-up">CREATE ACCOUNT</a>
                     </>
                 )}
+                {/* Link visibili solo se loggato */}
                 {user && (
                     <>
                         <a href="/" onClick={logout}>SIGN OUT</a>

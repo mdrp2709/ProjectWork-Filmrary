@@ -2,8 +2,10 @@
 
 import pool from '@/lib/db'
 
+// Ritorna i film nella watchlist dell'utente
 export async function getUserWatchlist(username) {
     try {
+        // JOIN: unisce utente, watchlist e film
         const [rows] = await pool.query(
             `SELECT film.title, film.poster
              FROM watchlist
@@ -20,6 +22,7 @@ export async function getUserWatchlist(username) {
     }
 }
 
+// Ritorna i film votati/recensiti dall'utente
 export async function getUserWatched(username) {
     try {
         const [rows] = await pool.query(
